@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Validasi &amp; Masukan</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Background */
+        .bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: radial-gradient(#3b82f6 1px, transparent 1px);
+            background-size: 20px 20px;
+            z-index: 1;
+        }
+        
+        .shape-side {
+            position: absolute;
+            top: 50%;
+            right: -100px;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 600px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 100% 0 0 100%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 80px;
+        }
+
+        .header-section {
+            margin-bottom: 25px;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin-top: 10px;
+        }
+
+        /* Comparison Grid */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex: 1;
+        }
+
+        .comparison-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .header-success {
+            background-color: rgba(16, 185, 129, 0.2); /* Green tint */
+            color: #34d399; /* Green 400 */
+            border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .header-failure {
+            background-color: rgba(239, 68, 68, 0.2); /* Red tint */
+            color: #f87171; /* Red 400 */
+            border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            color: #e2e8f0;
+            font-size: 0.95rem;
+        }
+
+        .icon-check {
+            color: #34d399;
+            margin-right: 12px;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .icon-cross {
+            color: #f87171;
+            margin-right: 12px;
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        /* Feedback Section */
+        .feedback-section {
+            background-color: rgba(59, 130, 246, 0.1); /* Blue tint */
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .feedback-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background-color: #0f172a; /* Match bg */
+            padding: 0 10px;
+            color: #60a5fa;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .feedback-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feedback-icon {
+            background-color: rgba(96, 165, 250, 0.2);
+            color: #60a5fa;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+        }
+
+        .feedback-content h5 {
+            margin: 0 0 2px 0;
+            color: #e2e8f0;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .feedback-content p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="bg-pattern"></div>
+<div class="shape-side"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<div class="header-section">
+<div class="flex items-center space-x-3 mb-2">
+<span class="px-3 py-1 bg-blue-900 bg-opacity-50 text-blue-300 text-xs font-bold rounded uppercase tracking-wider border border-blue-700">Simulasi &amp; Evaluasi</span>
+</div>
+<h2 class="title-font text-4xl font-bold tracking-wide text-white">VALIDASI DAN MASUKAN</h2>
+<div class="header-line"></div>
+<p class="text-gray-300 mt-2">Evaluasi hasil uji coba sistem antrian dan feedback dari kelompok lain.</p>
+</div>
+<!-- Comparison Grid -->
+<div class="comparison-container">
+<!-- Success Card -->
+<div class="comparison-card">
+<div class="card-header header-success">
+<i class="fas fa-check-circle mr-3"></i>
+<span>Berhasil (What Worked)</span>
+</div>
+<div class="card-body">
+<div class="list-item">
+<i class="fas fa-check icon-check"></i>
+<p>Pencatatan kedatangan pelanggan berjalan lancar.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-check icon-check"></i>
+<p>Nomor antrian efektif mengurangi kebingungan urutan.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-check icon-check"></i>
+<p>Sistem FIFO diterapkan dengan baik, pesanan teratur.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-check icon-check"></i>
+<p>Urutan penyajian sesuai dengan antrian awal.</p>
+</div>
+</div>
+</div>
+<!-- Failure/Issues Card -->
+<div class="comparison-card">
+<div class="card-header header-failure">
+<i class="fas fa-exclamation-triangle mr-3"></i>
+<span>Kendala (Issues Found)</span>
+</div>
+<div class="card-body">
+<div class="list-item">
+<i class="fas fa-times icon-cross"></i>
+<p><strong>Pelanggan datang bersamaan:</strong> Pencatatan terburu-buru.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-times icon-cross"></i>
+<p><strong>Kesalahan menu:</strong> Menyebabkan pesanan harus diulang.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-times icon-cross"></i>
+<p><strong>Keterlambatan penyajian:</strong> Saat pesanan sebelumnya belum tuntas.</p>
+</div>
+<div class="list-item">
+<i class="fas fa-times icon-cross"></i>
+<p>Tidak ada prosedur perubahan pesanan saat sudah antri.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Feedback Section -->
+<div class="feedback-section">
+<div class="feedback-label">
+<i class="fas fa-comments mr-2"></i>
+                    Masukan Eksternal (Kelompok 3 &amp; 5)
+                </div>
+<div class="feedback-grid">
+<div class="feedback-item">
+<div class="feedback-icon"><i class="fas fa-user-plus"></i></div>
+<div class="feedback-content">
+<h5>Manajemen Barisan</h5>
+<p>Tambahkan barisan cadangan atau arahkan untuk antri rapi saat padat.</p>
+</div>
+</div>
+<div class="feedback-item">
+<div class="feedback-icon"><i class="fas fa-step-forward"></i></div>
+<div class="feedback-content">
+<h5>Kejelasan Alur</h5>
+<p>Tambahkan langkah eksplisit "Tunggu pelanggan berikutnya" pada flowchart.</p>
+</div>
+</div>
+<div class="feedback-item">
+<div class="feedback-icon"><i class="fas fa-spell-check"></i></div>
+<div class="feedback-content">
+<h5>Kualitas Dokumen</h5>
+<p>Perbaiki typo dan gunakan teks yang lebih jelas/mudah dipahami.</p>
+</div>
+</div>
+<div class="feedback-item">
+<div class="feedback-icon"><i class="fas fa-sync-alt"></i></div>
+<div class="feedback-content">
+<h5>Redundansi Data</h5>
+<p>Perjelas hubungan antara daftar antrian vs nomor antrian agar tidak repetitif.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+                09
+            </div>
+</div>
+</div>
+</body>
+</html>

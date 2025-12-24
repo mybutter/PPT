@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sistem Antrian Penjual Minuman BoBa BoBi</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        /* Decorative Shapes - Using solid colors instead of gradients */
+        .shape-1 {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 50%;
+            opacity: 0.5;
+            z-index: 1;
+        }
+        .shape-2 {
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            background-color: #1e40af; /* Blue 800 */
+            border-radius: 50%;
+            opacity: 0.4;
+            z-index: 1;
+        }
+        .shape-3 {
+            position: absolute;
+            top: 20%;
+            right: 10%;
+            width: 100px;
+            height: 100px;
+            background-color: #3b82f6; /* Blue 500 */
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+        
+        /* Modern accent lines */
+        .line-accent {
+            position: absolute;
+            top: 0;
+            left: 100px;
+            width: 2px;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 100px;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px); /* Keep backdrop blur for glass effect, works in modern browsers */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="shape-1"></div>
+<div class="shape-2"></div>
+<div class="shape-3"></div>
+<div class="line-accent"></div>
+<!-- Top Bar Info -->
+<div class="absolute top-10 left-100 right-12 z-20 flex justify-end">
+<div class="flex items-center space-x-3 text-blue-200 opacity-80">
+<i class="fas fa-university text-xl"></i>
+<p class="font-semibold tracking-wider uppercase text-sm">Computational Thinking</p>
+</div>
+</div>
+<!-- Main Content -->
+<div class="content-wrapper pl-32">
+<!-- Hero Section -->
+<div class="mb-12 border-l-4 border-blue-500 pl-8">
+<p class="text-blue-400 font-bold tracking-widest uppercase mb-2 text-lg">Final Project</p>
+<h1 class="title-font text-6xl font-extrabold leading-tight mb-4 text-white">
+                    Sistem Antrian <br/>
+<span class="text-blue-400">BoBa BoBi</span>
+</h1>
+<p class="text-2xl text-gray-300 font-light max-w-2xl leading-relaxed">
+                    Optimizing Service Efficiency through Computational Thinking Algorithms
+                </p>
+</div>
+<!-- Team Section -->
+<div class="mt-8">
+<div class="glass-panel p-6 inline-block max-w-4xl">
+<h3 class="title-font text-xl font-bold mb-4 text-blue-300 border-b border-gray-600 pb-2 inline-block">
+                        Kelompok 1 - Anggota Tim
+                    </h3>
+<div class="grid grid-cols-2 gap-x-12 gap-y-3 text-gray-200">
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+<p class="font-medium">Marhaeni Huria Husna</p>
+</div>
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+<p class="font-medium">Serli Dwi Lestari Oktavia</p>
+</div>
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+<p class="font-medium">Febriana</p>
+</div>
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+<p class="font-medium">Salma Pitriani</p>
+</div>
+<div class="flex items-center space-x-3">
+<span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+<p class="font-medium">Suci Jumaeli</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Decoration -->
+<div class="absolute bottom-0 w-full h-2 bg-blue-600"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agenda</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Shapes consistent with theme */
+        .shape-top-right {
+            position: absolute;
+            top: -150px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .shape-bottom-left {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 350px;
+            height: 350px;
+            background-color: #1e40af; /* Blue 800 */
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        /* Sidebar Accent */
+        .sidebar-accent {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            background-color: #3b82f6; /* Blue 500 */
+            z-index: 2;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 100px;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Agenda Item Styling */
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .agenda-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .agenda-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(59, 130, 246, 0.3); /* Transparent Blue */
+            margin-right: 20px;
+            line-height: 1;
+        }
+
+        .agenda-text-content {
+            flex: 1;
+        }
+
+        .agenda-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .agenda-desc {
+            font-size: 0.9rem;
+            color: #94a3b8; /* Slate 400 */
+        }
+        
+        .icon-circle {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(59, 130, 246, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            color: #60a5fa; /* Blue 400 */
+            font-size: 1.2rem;
+        }
+
+        /* Header Line */
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="shape-top-right"></div>
+<div class="shape-bottom-left"></div>
+<div class="sidebar-accent"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Header -->
+<div>
+<h2 class="title-font text-4xl font-bold tracking-wide text-white">AGENDA PRESENTASI</h2>
+<div class="header-line"></div>
+<p class="text-blue-200 text-lg font-light tracking-wider">Project Overview &amp; Analysis Flow</p>
+</div>
+<!-- Agenda Items Grid -->
+<div class="agenda-grid">
+<!-- Item 1 -->
+<div class="agenda-card">
+<div class="icon-circle">
+<i class="fas fa-exclamation-circle"></i>
+</div>
+<div class="agenda-text-content">
+<h3 class="agenda-title">Latar Belakang</h3>
+<p class="agenda-desc">Masalah antrian &amp; konteks proyek</p>
+</div>
+<div class="agenda-number">01</div>
+</div>
+<!-- Item 2 -->
+<div class="agenda-card">
+<div class="icon-circle">
+<i class="fas fa-brain"></i>
+</div>
+<div class="agenda-text-content">
+<h3 class="agenda-title">Analisis CT</h3>
+<p class="agenda-desc">Decomposition, Pattern, Abstraction, Algorithm</p>
+</div>
+<div class="agenda-number">02</div>
+</div>
+<!-- Item 3 -->
+<div class="agenda-card">
+<div class="icon-circle">
+<i class="fas fa-vial"></i>
+</div>
+<div class="agenda-text-content">
+<h3 class="agenda-title">Simulasi &amp; Validasi</h3>
+<p class="agenda-desc">Hasil uji coba &amp; feedback lapangan</p>
+</div>
+<div class="agenda-number">03</div>
+</div>
+<!-- Item 4 -->
+<div class="agenda-card">
+<div class="icon-circle">
+<i class="fas fa-check-double"></i>
+</div>
+<div class="agenda-text-content">
+<h3 class="agenda-title">Solusi Akhir</h3>
+<p class="agenda-desc">Algoritma revisi &amp; perbaikan sistem</p>
+</div>
+<div class="agenda-number">04</div>
+</div>
+<!-- Item 5 -->
+<div class="agenda-card">
+<div class="icon-circle">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="agenda-text-content">
+<h3 class="agenda-title">Dampak Solusi</h3>
+<p class="agenda-desc">Efisiensi operasional &amp; kepuasan pelanggan</p>
+</div>
+<div class="agenda-number">05</div>
+</div>
+<!-- Item 6 -->
+<div class="agenda-card">
+<div class="icon-circle">
+<i class="fas fa-lightbulb"></i>
+</div>
+<div class="agenda-text-content">
+<h3 class="agenda-title">Refleksi</h3>
+<p class="agenda-desc">Pembelajaran &amp; pengalaman tim</p>
+</div>
+<div class="agenda-number">06</div>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+            02
+        </div>
+</div>
+</body>
+</html>

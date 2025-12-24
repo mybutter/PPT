@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dampak Solusi</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Elements */
+        .bg-shape-top {
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 400px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+        
+        .bg-shape-bottom-left {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background-color: #3b82f6; /* Blue 500 */
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+        
+        .bg-shape-bottom-right {
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background-color: #3b82f6; /* Blue 500 */
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 80px;
+        }
+
+        .header-section {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin: 15px auto 0;
+        }
+
+        /* Impact Grid */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            flex: 1;
+        }
+
+        .impact-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-card:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-accent {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #3b82f6;
+        }
+
+        .icon-container {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(59, 130, 246, 0.15);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+
+        .impact-icon {
+            font-size: 2rem;
+            color: #60a5fa; /* Blue 400 */
+        }
+
+        .impact-content {
+            flex: 1;
+        }
+
+        .impact-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .impact-desc {
+            color: #cbd5e1; /* Slate 300 */
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .impact-bullets {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .impact-bullet-item {
+            display: flex;
+            align-items: center;
+            color: #94a3b8; /* Slate 400 */
+            font-size: 0.85rem;
+            margin-bottom: 6px;
+        }
+
+        .bullet-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #3b82f6;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        /* Success variation for customer satisfaction */
+        .icon-success {
+            color: #34d399; /* Green 400 */
+            background-color: rgba(16, 185, 129, 0.15);
+        }
+        
+        .accent-success {
+            background-color: #34d399;
+        }
+
+        /* Warning variation for Error Reduction */
+        .icon-warning {
+            color: #fbbf24; /* Amber 400 */
+            background-color: rgba(251, 191, 36, 0.15);
+        }
+        
+        .accent-warning {
+            background-color: #fbbf24;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="bg-shape-top"></div>
+<div class="bg-shape-bottom-left"></div>
+<div class="bg-shape-bottom-right"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Header -->
+<div class="header-section">
+<div class="flex items-center justify-center space-x-3 mb-2">
+<span class="px-3 py-1 bg-blue-900 bg-opacity-50 text-blue-300 text-xs font-bold rounded uppercase tracking-wider border border-blue-700">Project Outcome</span>
+</div>
+<h2 class="title-font text-4xl font-bold tracking-wide text-white">DAMPAK SOLUSI</h2>
+<div class="header-line"></div>
+<p class="text-gray-300 mt-3 text-lg">Manfaat penerapan algoritma antrian BoBa BoBi yang telah direvisi.</p>
+</div>
+<!-- Impact Grid -->
+<div class="impact-grid">
+<!-- Card 1: Efficiency -->
+<div class="impact-card">
+<div class="card-accent"></div>
+<div class="icon-container">
+<i class="fas fa-tachometer-alt impact-icon"></i>
+</div>
+<div class="impact-content">
+<h3 class="impact-title">Efisiensi Operasional</h3>
+<p class="impact-desc">Proses antrian menjadi lebih teratur, sistematis, dan mengurangi waktu tunggu yang tidak perlu.</p>
+<ul class="impact-bullets">
+<li class="impact-bullet-item">
+<span class="bullet-dot"></span>
+                                Pengurangan waktu idle
+                            </li>
+<li class="impact-bullet-item">
+<span class="bullet-dot"></span>
+                                Alur kerja lebih lancar
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Card 2: Customer Satisfaction -->
+<div class="impact-card">
+<div class="card-accent accent-success"></div>
+<div class="icon-container icon-success" style="background-color: rgba(16, 185, 129, 0.15);">
+<i class="fas fa-smile impact-icon" style="color: #34d399;"></i>
+</div>
+<div class="impact-content">
+<h3 class="impact-title">Kepuasan Pelanggan</h3>
+<p class="impact-desc">Pelanggan merasa dihargai dengan kepastian urutan dan berkurangnya kebingungan saat menunggu.</p>
+<ul class="impact-bullets">
+<li class="impact-bullet-item">
+<span class="bullet-dot" style="background-color: #34d399;"></span>
+                                Kepastian nomor antrian
+                            </li>
+<li class="impact-bullet-item">
+<span class="bullet-dot" style="background-color: #34d399;"></span>
+                                Suasana tunggu lebih nyaman
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Card 3: Error Reduction -->
+<div class="impact-card">
+<div class="card-accent accent-warning"></div>
+<div class="icon-container icon-warning" style="background-color: rgba(251, 191, 36, 0.15);">
+<i class="fas fa-clipboard-check impact-icon" style="color: #fbbf24;"></i>
+</div>
+<div class="impact-content">
+<h3 class="impact-title">Pengurangan Kesalahan</h3>
+<p class="impact-desc">Verifikasi ulang dan pengecekan akhir meminimalkan pesanan yang salah atau tertukar.</p>
+<ul class="impact-bullets">
+<li class="impact-bullet-item">
+<span class="bullet-dot" style="background-color: #fbbf24;"></span>
+                                Zero order mismatch
+                            </li>
+<li class="impact-bullet-item">
+<span class="bullet-dot" style="background-color: #fbbf24;"></span>
+                                Kualitas pesanan terjaga
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Card 4: Scalability -->
+<div class="impact-card">
+<div class="card-accent"></div>
+<div class="icon-container">
+<i class="fas fa-expand-arrows-alt impact-icon"></i>
+</div>
+<div class="impact-content">
+<h3 class="impact-title">Skalabilitas &amp; Fleksibilitas</h3>
+<p class="impact-desc">Algoritma dapat diterapkan saat antrian ramai dengan protokol tambahan seperti barisan cadangan.</p>
+<ul class="impact-bullets">
+<li class="impact-bullet-item">
+<span class="bullet-dot"></span>
+                                Adaptif terhadap lonjakan
+                            </li>
+<li class="impact-bullet-item">
+<span class="bullet-dot"></span>
+                                Mudah direplikasi di cabang lain
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+                11
+            </div>
+</div>
+</div>
+</body>
+</html>

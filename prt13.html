@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulasi &amp; Validasi - Hasil Uji Coba</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Shapes consistent with theme */
+        .shape-top-left {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .shape-bottom-right {
+            position: absolute;
+            bottom: -150px;
+            right: -50px;
+            width: 450px;
+            height: 450px;
+            background-color: #1e40af; /* Blue 800 */
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            padding: 60px 80px;
+            gap: 50px;
+        }
+
+        .left-column {
+            flex: 0 0 55%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-column {
+            flex: 0 0 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #10b981; /* Green for success/simulation */
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+
+        .ct-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(16, 185, 129, 0.15); /* Green tint */
+            padding: 6px 16px;
+            border-radius: 50px;
+            color: #34d399; /* Light Green */
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* List Items */
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 16px 20px;
+            border-radius: 8px;
+            border-left: 3px solid #10b981; /* Green border */
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .list-item:hover {
+            transform: translateX(5px);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .icon-box {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.1rem;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .list-content h4 {
+            margin: 0 0 4px 0;
+            color: #e2e8f0;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .list-content p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* Right Column Visuals - Simulation Status */
+        .sim-status-card {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .sim-step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .sim-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .sim-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 24px; /* Center of icon (48px/2) */
+            top: 48px;
+            bottom: -25px;
+            width: 2px;
+            background-color: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #1e293b;
+            border: 2px solid #3b82f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #60a5fa;
+            font-size: 1.2rem;
+            z-index: 1;
+            margin-right: 20px;
+            position: relative;
+        }
+        
+        .step-check {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background-color: #10b981;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #0f172a;
+        }
+
+        .step-info {
+            flex: 1;
+            background-color: rgba(30, 41, 59, 0.6);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .step-title {
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+        
+        .step-status {
+            color: #34d399; /* Green text */
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.1) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .result-label {
+            color: #93c5fd;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .result-value {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="shape-top-left"></div>
+<div class="shape-bottom-right"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Left Column: Text Content -->
+<div class="left-column">
+<div class="ct-badge">
+<i class="fas fa-flask mr-2"></i>
+<span>SIMULASI &amp; VALIDASI</span>
+</div>
+<h2 class="title-font text-4xl font-bold tracking-wide text-white">HASIL UJI COBA</h2>
+<div class="header-line"></div>
+<p class="text-gray-300 mb-8 text-lg">Evaluasi awal menunjukkan bahwa algoritma dasar berjalan lancar pada kondisi normal.</p>
+<div class="list-container">
+<div class="list-item">
+<div class="icon-box">
+<i class="fas fa-clipboard-check"></i>
+</div>
+<div class="list-content">
+<h4>Pencatatan Lancar</h4>
+<p>Proses mencatat kedatangan dan menu pesanan dapat dilakukan tanpa hambatan berarti.</p>
+</div>
+</div>
+<div class="list-item">
+<div class="icon-box">
+<i class="fas fa-stopwatch"></i>
+</div>
+<div class="list-content">
+<h4>Sistem FIFO Efektif</h4>
+<p>Pesanan diproses secara berurutan sesuai waktu kedatangan, menciptakan keadilan layanan.</p>
+</div>
+</div>
+<div class="list-item">
+<div class="icon-box">
+<i class="fas fa-list-ol"></i>
+</div>
+<div class="list-content">
+<h4>Nomor Antrian Jelas</h4>
+<p>Pemberian nomor mengurangi kebingungan pelanggan mengenai urutan penyajian.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual/Diagram -->
+<div class="right-column">
+<div class="sim-status-card">
+<div class="text-center mb-6">
+<h3 class="text-xl font-bold text-white mb-1">Status Alur Proses</h3>
+<p class="text-sm text-gray-400">Hasil monitoring simulasi tahap 1</p>
+</div>
+<!-- Step 1 -->
+<div class="sim-step">
+<div class="step-icon">
+<i class="fas fa-walking"></i>
+<div class="step-check"><i class="fas fa-check"></i></div>
+</div>
+<div class="step-info">
+<span class="step-title">Kedatangan Pelanggan</span>
+<span class="step-status"><i class="fas fa-check-circle mr-1"></i> Terkendali</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="sim-step">
+<div class="step-icon">
+<i class="fas fa-pen-to-square"></i>
+<div class="step-check"><i class="fas fa-check"></i></div>
+</div>
+<div class="step-info">
+<span class="step-title">Input Pesanan &amp; Nomor</span>
+<span class="step-status"><i class="fas fa-check-circle mr-1"></i> Akurat</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="sim-step">
+<div class="step-icon">
+<i class="fas fa-hourglass-half"></i>
+<div class="step-check"><i class="fas fa-check"></i></div>
+</div>
+<div class="step-info">
+<span class="step-title">Menunggu (Queue)</span>
+<span class="step-status"><i class="fas fa-check-circle mr-1"></i> Tertib</span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="sim-step">
+<div class="step-icon">
+<i class="fas fa-mug-hot"></i>
+<div class="step-check"><i class="fas fa-check"></i></div>
+</div>
+<div class="step-info">
+<span class="step-title">Penyajian Pesanan</span>
+<span class="step-status"><i class="fas fa-check-circle mr-1"></i> Sesuai Urutan</span>
+</div>
+</div>
+<!-- Summary Box -->
+<div class="result-box">
+<span class="result-label">Tingkat Keberhasilan Awal</span>
+<span class="result-value">85% - Perlu Perbaikan Minor</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+            08
+        </div>
+</div>
+</body>
+</html>

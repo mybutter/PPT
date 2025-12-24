@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Latar Belakang Masalah</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Shapes consistent with theme */
+        .shape-left {
+            position: absolute;
+            top: 50%;
+            left: -150px;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .shape-right-top {
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background-color: #3b82f6; /* Blue 500 */
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            padding: 60px 80px;
+            gap: 60px;
+        }
+
+        .left-visual {
+            flex: 0 0 35%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+        }
+
+        .right-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .icon-large {
+            font-size: 8rem;
+            color: #60a5fa; /* Blue 400 */
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.4));
+        }
+
+        .visual-caption {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #e2e8f0;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .problem-card {
+            background-color: rgba(30, 58, 138, 0.3);
+            border-left: 4px solid #ef4444; /* Red 500 for problem indicator */
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .context-card {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6; /* Blue 500 */
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .bullet-point {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .bullet-icon {
+            color: #ef4444; /* Red 500 */
+            margin-right: 12px;
+            margin-top: 5px;
+        }
+        
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="shape-left"></div>
+<div class="shape-right-top"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Left Visual Section -->
+<div class="left-visual">
+<i class="fas fa-users-slash icon-large"></i>
+<h3 class="visual-caption">Antrian Tidak Efisien</h3>
+<div class="mt-6 w-full">
+<div class="flex justify-between text-sm text-gray-400 mb-2">
+<span>Customer Satisfaction</span>
+<span>Low</span>
+</div>
+<div class="w-full bg-gray-700 rounded-full h-2.5">
+<div class="bg-red-500 h-2.5 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+</div>
+<!-- Right Content Section -->
+<div class="right-content">
+<div>
+<h2 class="title-font text-4xl font-bold tracking-wide text-white">LATAR BELAKANG MASALAH</h2>
+<div class="header-line"></div>
+</div>
+<div class="context-card">
+<h4 class="font-bold text-blue-300 mb-1">Konteks Studi Kasus</h4>
+<p class="text-gray-200 text-sm">Antrian panjang di penjual minuman "BoBa BoBi" yang menyebabkan ketidakteraturan layanan.</p>
+</div>
+<h3 class="title-font text-xl font-bold mb-4 text-white">Masalah Utama:</h3>
+<div class="problem-card">
+<div class="bullet-point">
+<i class="fas fa-clock bullet-icon"></i>
+<div>
+<p class="font-semibold text-white">Waktu Tunggu Lama</p>
+<p class="text-gray-300 text-sm">Pelanggan harus menunggu lama tanpa kepastian urutan.</p>
+</div>
+</div>
+</div>
+<div class="problem-card">
+<div class="bullet-point">
+<i class="fas fa-clipboard-list bullet-icon"></i>
+<div>
+<p class="font-semibold text-white">Kesalahan Pesanan</p>
+<p class="text-gray-300 text-sm">Sering terjadi kesalahan pencatatan dan urutan penyajian.</p>
+</div>
+</div>
+</div>
+<div class="problem-card">
+<div class="bullet-point">
+<i class="fas fa-user-injured bullet-icon"></i>
+<div>
+<p class="font-semibold text-white">Ketidaknyamanan Pelanggan</p>
+<p class="text-gray-300 text-sm">Suasana berdesakan membuat pelanggan frustrasi dan berpotensi pergi.</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-700">
+<p class="text-blue-300 text-sm italic">
+<i class="fas fa-info-circle mr-2"></i>
+                        Mengapa kasus ini dipilih? Alur linear (FIFO) lebih cocok untuk visualisasi algoritma dasar dibandingkan kasus bantuan sosial yang kompleks.
+                    </p>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+            03
+        </div>
+</div>
+</body>
+</html>

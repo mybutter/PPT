@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solusi Akhir - Algoritma Revisi</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Background */
+        .bg-accent {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background-color: rgba(30, 58, 138, 0.2); /* Blue 900 with opacity */
+            z-index: 1;
+            clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        
+        .shape-circle {
+            position: absolute;
+            bottom: -50px;
+            left: 50px;
+            width: 200px;
+            height: 200px;
+            background-color: #1e3a8a;
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 60px; /* Slightly reduced padding to fit more content */
+        }
+
+        .header-section {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #10b981; /* Green to signify solution/success */
+            margin-top: 10px;
+        }
+
+        /* Flowchart Styles */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+            padding: 10px 0;
+            gap: 25px; /* Spacing between rows */
+        }
+
+        .flow-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            gap: 20px;
+        }
+
+        .flow-step {
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px 12px;
+            width: 160px; /* Reduced width to fit 5 items */
+            min-height: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .flow-step.new-step {
+            border-color: #10b981; /* Emerald 500 */
+            background-color: rgba(16, 185, 129, 0.1);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+        }
+
+        .flow-step:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: #3b82f6;
+            color: white;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #0f172a;
+        }
+        
+        .new-step .step-number {
+            background-color: #10b981;
+        }
+
+        .step-icon {
+            font-size: 1.25rem;
+            color: #60a5fa;
+            margin-bottom: 8px;
+            margin-top: 5px;
+        }
+        
+        .new-step .step-icon {
+            color: #34d399;
+        }
+
+        .step-title {
+            font-weight: 700;
+            color: #e2e8f0;
+            font-size: 0.8rem;
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+        
+        .new-step .step-title {
+            color: #d1fae5;
+        }
+
+        .step-desc {
+            font-size: 0.65rem;
+            color: #94a3b8;
+            line-height: 1.2;
+        }
+        
+        .new-step .step-desc {
+            color: #a7f3d0;
+        }
+
+        /* Connector Lines */
+        .arrow-right {
+            display: flex;
+            align-items: center;
+            color: #475569;
+            font-size: 1rem;
+        }
+        
+        .arrow-down-connector {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            width: 40px;
+            height: 120px; /* Span to next row */
+            border-right: 2px dashed #475569;
+            border-bottom: 2px dashed #475569;
+            border-top: 2px dashed #475569;
+            border-top-right-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .arrow-down-connector.left {
+            right: auto;
+            left: 0;
+            border-right: none;
+            border-left: 2px dashed #475569;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-top-left-radius: 15px;
+            border-bottom-left-radius: 15px;
+        }
+
+        .start-end {
+            border-radius: 50px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            width: 100px;
+            min-height: 40px;
+            padding: 10px;
+            justify-content: center;
+        }
+
+        .start-end .step-title {
+            color: white;
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .decision-diamond {
+            width: 100px; 
+            height: 100px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            position: relative;
+        }
+        
+        .decision-shape {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 2px solid #ef4444;
+            transform: rotate(45deg);
+            position: absolute;
+        }
+        
+        .decision-text {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: white;
+            line-height: 1.1;
+        }
+        
+        .badge-new {
+            position: absolute;
+            top: -10px;
+            right: -5px;
+            background-color: #10b981;
+            color: #064e3b;
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="bg-accent"></div>
+<div class="shape-circle"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<div class="header-section">
+<div class="flex items-center space-x-3 mb-2">
+<span class="px-3 py-1 bg-green-900 bg-opacity-50 text-green-300 text-xs font-bold rounded uppercase tracking-wider border border-green-700">Final Solution</span>
+<span class="px-3 py-1 bg-blue-900 bg-opacity-50 text-blue-300 text-xs font-bold rounded uppercase tracking-wider border border-blue-700">Revisi</span>
+</div>
+<h2 class="title-font text-3xl font-bold tracking-wide text-white">SOLUSI AKHIR (ALGORITMA REVISI)</h2>
+<div class="header-line"></div>
+<p class="text-gray-300 mt-2 max-w-4xl text-sm">Algoritma yang telah disempurnakan dengan penambahan prosedur penanganan keramaian, verifikasi pesanan, dan pengecekan akhir untuk meminimalkan kesalahan.</p>
+</div>
+<!-- Flowchart Visualization -->
+<div class="flow-container">
+<!-- ROW 1: Start -> Arrive -> Crowd Control -> Record -> Queue No -->
+<div class="flow-row">
+<div class="flow-step start-end" style="background-color: #2563eb;">
+<p class="step-title">MULAI</p>
+</div>
+<div class="arrow-right"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step">
+<div class="step-number">1</div>
+<i class="fas fa-user step-icon"></i>
+<p class="step-title">Pelanggan Datang</p>
+</div>
+<div class="arrow-right"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step new-step">
+<div class="badge-new">NEW</div>
+<div class="step-number">2</div>
+<i class="fas fa-users-line step-icon"></i>
+<p class="step-title">Atur Barisan</p>
+<p class="step-desc">Jika padat, buat antrian rapi</p>
+</div>
+<div class="arrow-right"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step">
+<div class="step-number">3</div>
+<i class="fas fa-pen-to-square step-icon"></i>
+<p class="step-title">Catat Pesanan</p>
+<p class="step-desc">Nama &amp; Menu</p>
+</div>
+<div class="arrow-right"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step">
+<div class="step-number">4</div>
+<i class="fas fa-ticket step-icon"></i>
+<p class="step-title">No. Antrian</p>
+<p class="step-desc">Berikan nomor</p>
+</div>
+<!-- Visual connector to next row -->
+<div class="absolute right-0 top-1/2 w-8 h-24 border-t-2 border-r-2 border-b-2 border-dashed border-gray-600 rounded-r-xl transform translate-x-4 translate-y-6"></div>
+</div>
+<!-- ROW 2 (Reverse): Final Check <- Process <- Wait <- Verify -->
+<div class="flow-row flex-row-reverse">
+<div class="flow-step new-step">
+<div class="badge-new">NEW</div>
+<div class="step-number">8</div>
+<i class="fas fa-clipboard-check step-icon"></i>
+<p class="step-title">Cek Akhir</p>
+<p class="step-desc">Pastikan pesanan sesuai</p>
+</div>
+<div class="arrow-right transform rotate-180"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step" style="border-color: #3b82f6; background-color: rgba(59, 130, 246, 0.1);">
+<div class="step-number">7</div>
+<i class="fas fa-blender step-icon"></i>
+<p class="step-title">Proses (FIFO)</p>
+<p class="step-desc">Buat minuman</p>
+</div>
+<div class="arrow-right transform rotate-180"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step">
+<div class="step-number">6</div>
+<i class="fas fa-hourglass-half step-icon"></i>
+<p class="step-title">Menunggu</p>
+<p class="step-desc">Sesuai nomor</p>
+</div>
+<div class="arrow-right transform rotate-180"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step new-step">
+<div class="badge-new">NEW</div>
+<div class="step-number">5</div>
+<i class="fas fa-check-double step-icon"></i>
+<p class="step-title">Verifikasi</p>
+<p class="step-desc">Konfirmasi ulang pesanan</p>
+</div>
+<!-- Visual connector to next row -->
+<div class="absolute left-0 top-1/2 w-8 h-24 border-t-2 border-l-2 border-b-2 border-dashed border-gray-600 rounded-l-xl transform -translate-x-4 translate-y-6"></div>
+</div>
+<!-- ROW 3: Call -> Serve -> Check Next -> End -->
+<div class="flow-row">
+<div class="flow-step">
+<div class="step-number">9</div>
+<i class="fas fa-bullhorn step-icon"></i>
+<p class="step-title">Panggil</p>
+<p class="step-desc">Nomor antrian</p>
+</div>
+<div class="arrow-right"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step">
+<div class="step-number">10</div>
+<i class="fas fa-hand-holding-heart step-icon"></i>
+<p class="step-title">Sajikan</p>
+<p class="step-desc">Serahkan ke pelanggan</p>
+</div>
+<div class="arrow-right"><i class="fas fa-arrow-right"></i></div>
+<!-- Decision Node -->
+<div class="decision-diamond">
+<div class="decision-shape"></div>
+<div class="decision-text">Masih Ada<br/>Pelanggan?</div>
+<!-- Logic Lines (simplified) -->
+<div class="absolute -top-6 text-xs text-gray-400">YA (Loop)</div>
+</div>
+<div class="arrow-right"><i class="fas fa-arrow-right"></i></div>
+<div class="flow-step start-end" style="background-color: #ef4444;">
+<p class="step-title">SELESAI</p>
+</div>
+</div>
+</div>
+<!-- Legend -->
+<div class="absolute bottom-6 left-12 flex items-center space-x-6 text-sm text-gray-400 bg-gray-900 bg-opacity-80 px-4 py-2 rounded-full border border-gray-800">
+<span class="text-xs uppercase font-bold tracking-widest text-gray-500 mr-2">Legend:</span>
+<div class="flex items-center">
+<span class="w-3 h-3 bg-blue-600 rounded-full mr-2"></span>
+<span>Proses Standar</span>
+</div>
+<div class="flex items-center">
+<span class="w-3 h-3 bg-green-500 rounded-full mr-2 shadow-lg shadow-green-500/50"></span>
+<span class="text-green-400 font-bold">Langkah Revisi (Baru)</span>
+</div>
+<div class="flex items-center">
+<span class="w-3 h-3 border-2 border-red-500 transform rotate-45 mr-2"></span>
+<span>Keputusan</span>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+            10
+        </div>
+</div>
+</div>
+</body>
+</html>

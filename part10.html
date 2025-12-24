@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CT Analysis – Pattern Recognition</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Shapes consistent with theme */
+        .shape-top-left {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .shape-bottom-right {
+            position: absolute;
+            bottom: -150px;
+            right: -50px;
+            width: 450px;
+            height: 450px;
+            background-color: #1e40af; /* Blue 800 */
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            padding: 60px 80px;
+            gap: 50px;
+        }
+
+        .left-column {
+            flex: 0 0 55%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-column {
+            flex: 0 0 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+
+        .ct-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(59, 130, 246, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            color: #60a5fa;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* List Items */
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 3px solid #3b82f6;
+            transition: transform 0.2s ease;
+        }
+
+        .list-item:hover {
+            transform: translateX(5px);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .list-icon {
+            background-color: #3b82f6;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            margin-right: 12px;
+            margin-top: 0px;
+            flex-shrink: 0;
+        }
+
+        .list-content h4 {
+            margin: 0 0 4px 0;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .list-content p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Pattern Visual Styles */
+        .pattern-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .pattern-card {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: #60a5fa;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Animation Simulations */
+        .fifo-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .user-dots {
+            display: flex;
+            gap: 4px;
+        }
+        .user-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #94a3b8;
+        }
+        .user-dot.active { background-color: #3b82f6; }
+
+        .cycle-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+        }
+
+        .cycle-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            color: #cbd5e1;
+        }
+
+        .cycle-icon-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+            border: 2px solid;
+        }
+
+        .peak-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            height: 60px;
+            gap: 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .bar {
+            width: 20px;
+            background-color: #1e40af;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+        }
+        .bar.peak {
+            background-color: #ef4444;
+        }
+        .peak-label {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            background: #ef4444;
+            color: white;
+            padding: 1px 4px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="shape-top-left"></div>
+<div class="shape-bottom-right"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Left Column: Text Content -->
+<div class="left-column">
+<div class="ct-badge">
+<i class="fas fa-search mr-2"></i>
+<span>COMPUTATIONAL THINKING</span>
+</div>
+<h2 class="title-font text-4xl font-bold tracking-wide text-white">PATTERN RECOGNITION</h2>
+<div class="header-line"></div>
+<p class="text-gray-300 mb-6 text-lg">Mengidentifikasi pola berulang, kesamaan, dan karakteristik utama dalam sistem antrian.</p>
+<div class="list-container">
+<div class="list-item">
+<div class="list-icon"><i class="fas fa-long-arrow-alt-right"></i></div>
+<div class="list-content">
+<h4>Prinsip FIFO (First In First Out)</h4>
+<p>Pola antrian linear dimana pelanggan yang datang pertama akan dilayani pertama.</p>
+</div>
+</div>
+<div class="list-item">
+<div class="list-icon"><i class="fas fa-sync-alt"></i></div>
+<div class="list-content">
+<h4>Proses Berulang (Looping)</h4>
+<p>Siklus: Datang → Catat → Antri → Proses → Saji berulang terus menerus untuk setiap pelanggan.</p>
+</div>
+</div>
+<div class="list-item">
+<div class="list-icon"><i class="fas fa-chart-line"></i></div>
+<div class="list-content">
+<h4>Peak Times (Waktu Sibuk)</h4>
+<p>Kedatangan bersamaan pada jam tertentu meningkatkan risiko kesalahan dan delay.</p>
+</div>
+</div>
+<div class="list-item">
+<div class="list-icon"><i class="fas fa-user-clock"></i></div>
+<div class="list-content">
+<h4>Faktor Manusia</h4>
+<p>Variasi durasi pembuatan minuman dan potensi kesalahan penulisan (human error).</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual/Diagram -->
+<div class="right-column">
+<div class="pattern-grid">
+<!-- Visual 1: FIFO Queue -->
+<div class="pattern-card">
+<div class="card-header">
+<i class="fas fa-layer-group mr-2"></i> Pola Linear (FIFO)
+                    </div>
+<div class="fifo-line">
+<div class="flex items-center gap-2">
+<span class="text-xs text-gray-400">IN</span>
+<div class="user-dots">
+<div class="user-dot"></div>
+<div class="user-dot"></div>
+<div class="user-dot"></div>
+<div class="user-dot active"></div>
+</div>
+</div>
+<i class="fas fa-arrow-right text-gray-500"></i>
+<div class="flex items-center gap-2">
+<div class="bg-blue-600 px-3 py-1 rounded text-xs font-bold">Service</div>
+<span class="text-xs text-gray-400">OUT</span>
+</div>
+</div>
+</div>
+<!-- Visual 2: The Loop -->
+<div class="pattern-card flex-grow justify-center">
+<div class="card-header justify-center mb-4">
+<i class="fas fa-recycle mr-2"></i> Siklus Layanan
+                    </div>
+<div class="cycle-visual">
+<div class="cycle-step">
+<div class="cycle-icon-box border-indigo-500 text-indigo-400 bg-indigo-900 bg-opacity-30">
+<i class="fas fa-pen"></i>
+</div>
+<span class="mt-1">Record</span>
+</div>
+<i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+<div class="cycle-step">
+<div class="cycle-icon-box border-blue-500 text-blue-400 bg-blue-900 bg-opacity-30">
+<i class="fas fa-blender"></i>
+</div>
+<span class="mt-1">Process</span>
+</div>
+<i class="fas fa-chevron-right text-gray-600 text-sm"></i>
+<div class="cycle-step">
+<div class="cycle-icon-box border-sky-500 text-sky-400 bg-sky-900 bg-opacity-30">
+<i class="fas fa-mug-hot"></i>
+</div>
+<span class="mt-1">Serve</span>
+</div>
+</div>
+</div>
+<!-- Visual 3: Peak Times -->
+<div class="pattern-card">
+<div class="card-header text-red-400">
+<i class="fas fa-tachometer-alt mr-2"></i> Fluktuasi Beban
+                    </div>
+<div class="peak-chart">
+<div class="bar" style="height: 30%"></div>
+<div class="bar" style="height: 50%"></div>
+<div class="bar peak" style="height: 90%">
+<div class="peak-label">RISK</div>
+</div>
+<div class="bar" style="height: 60%"></div>
+<div class="bar" style="height: 40%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+            05
+        </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reflection - Why Communication Matters</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Elements */
+        .shape-circle-top {
+            position: absolute;
+            top: -150px;
+            right: -150px;
+            width: 500px;
+            height: 500px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+        
+        .shape-line-left {
+            position: absolute;
+            bottom: 50px;
+            left: -50px;
+            width: 300px;
+            height: 10px;
+            background-color: #3b82f6; /* Blue 500 */
+            transform: rotate(-45deg);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            padding: 60px 80px;
+            gap: 60px;
+        }
+
+        .left-panel {
+            flex: 0 0 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin-top: 15px;
+            margin-bottom: 40px;
+        }
+
+        /* Question Box Styling */
+        .question-box {
+            background-color: rgba(59, 130, 246, 0.1);
+            border-left: 6px solid #3b82f6;
+            padding: 40px 30px;
+            border-radius: 0 16px 16px 0;
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 4rem;
+            color: #3b82f6;
+            background-color: #0f172a;
+            padding: 0 10px;
+        }
+
+        .question-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+
+        .question-sub {
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Reflection Points Styling */
+        .reflection-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .reflection-item {
+            display: flex;
+            align-items: flex-start;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .reflection-item:hover {
+            transform: translateX(10px);
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .item-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.1);
+            line-height: 1;
+            margin-right: 20px;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .item-icon-wrapper {
+            background-color: rgba(59, 130, 246, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .item-icon {
+            color: #60a5fa;
+            font-size: 1.2rem;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 5px;
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="shape-circle-top"></div>
+<div class="shape-line-left"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Left Panel: Title & The Big Question -->
+<div class="left-panel">
+<div>
+<span class="badge-pill">REFLEKSI #1</span>
+<h2 class="title-font text-4xl font-bold tracking-wide text-white">KOMUNIKASI IDE</h2>
+<div class="header-line"></div>
+</div>
+<div class="question-box">
+<i class="fas fa-quote-left quote-icon"></i>
+<p class="question-text">
+                        "Mengapa komunikasi ide sama pentingnya dengan perancangan ide itu sendiri?"
+                    </p>
+<p class="question-sub">Thinking Process</p>
+</div>
+</div>
+<!-- Right Panel: The Points -->
+<div class="right-panel">
+<div class="reflection-list">
+<!-- Point 1 -->
+<div class="reflection-item">
+<div class="item-icon-wrapper">
+<i class="fas fa-lightbulb item-icon"></i>
+</div>
+<div class="item-content">
+<h3 class="item-title">Klarifikasi Nilai Ide</h3>
+<p class="item-desc">Ide yang brilian tidak akan bermanfaat jika orang lain tidak memahami maksud dan tujuannya dengan jelas.</p>
+</div>
+</div>
+<!-- Point 2 -->
+<div class="reflection-item">
+<div class="item-icon-wrapper">
+<i class="fas fa-users-cog item-icon"></i>
+</div>
+<div class="item-content">
+<h3 class="item-title">Pemahaman Bersama</h3>
+<p class="item-desc">Komunikasi yang efektif memastikan tim dan pemangku kepentingan memiliki visi yang sama dalam eksekusi solusi.</p>
+</div>
+</div>
+<!-- Point 3 -->
+<div class="reflection-item">
+<div class="item-icon-wrapper">
+<i class="fas fa-handshake item-icon"></i>
+</div>
+<div class="item-content">
+<h3 class="item-title">Persuasi &amp; Penerapan</h3>
+<p class="item-desc">Presentasi yang baik meyakinkan audiens bahwa solusi tersebut layak, aman, dan efektif untuk diterapkan segera.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+            12
+        </div>
+</div>
+</body>
+</html>

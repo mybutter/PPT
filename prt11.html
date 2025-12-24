@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CT Analysis – Abstraction</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #0f172a; /* Slate 900 - Deep Navy */
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Decorative Shapes consistent with theme */
+        .shape-top-left {
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background-color: #1e3a8a; /* Blue 900 */
+            border-radius: 50%;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .shape-bottom-right {
+            position: absolute;
+            bottom: -150px;
+            right: -50px;
+            width: 450px;
+            height: 450px;
+            background-color: #1e40af; /* Blue 800 */
+            border-radius: 50%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            flex: 1;
+            display: flex;
+            padding: 60px 80px;
+            gap: 50px;
+        }
+
+        .left-column {
+            flex: 0 0 55%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .right-column {
+            flex: 0 0 45%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .title-font {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .header-line {
+            width: 80px;
+            height: 4px;
+            background-color: #3b82f6;
+            margin-top: 10px;
+            margin-bottom: 30px;
+        }
+
+        .ct-badge {
+            display: inline-flex;
+            align-items: center;
+            background-color: rgba(59, 130, 246, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            color: #60a5fa;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* List Items */
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 12px 16px;
+            border-radius: 8px;
+            border-left: 3px solid #3b82f6;
+            transition: transform 0.2s ease;
+        }
+
+        .list-item:hover {
+            transform: translateX(5px);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .list-icon {
+            background-color: #3b82f6;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            margin-right: 12px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .list-icon.red {
+            background-color: #ef4444;
+        }
+
+        .list-content h4 {
+            margin: 0 0 4px 0;
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .list-content p {
+            margin: 0;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Abstraction Visuals */
+        .abstraction-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .data-card {
+            background-color: #1e293b;
+            border: 1px solid #3b82f6;
+            border-radius: 12px;
+            padding: 20px;
+            width: 240px;
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.3);
+            z-index: 10;
+            position: relative;
+        }
+
+        .data-header {
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 700;
+            color: #60a5fa;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        .data-label {
+            color: #94a3b8;
+        }
+
+        .ignored-data {
+            position: absolute;
+            color: #64748b;
+            font-size: 0.8rem;
+            opacity: 0.6;
+            text-decoration: line-through;
+            background-color: rgba(15, 23, 42, 0.8);
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px dashed #475569;
+        }
+
+        .pos-1 { top: 20px; left: 20px; transform: rotate(-10deg); }
+        .pos-2 { top: 30px; right: 20px; transform: rotate(5deg); }
+        .pos-3 { bottom: 40px; left: 10px; transform: rotate(8deg); }
+        .pos-4 { bottom: 30px; right: 30px; transform: rotate(-5deg); }
+
+        .focus-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 320px;
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .filter-arrow {
+            color: #3b82f6;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container text-white">
+<!-- Background Elements -->
+<div class="shape-top-left"></div>
+<div class="shape-bottom-right"></div>
+<!-- Main Content -->
+<div class="content-wrapper">
+<!-- Left Column: Text Content -->
+<div class="left-column">
+<div class="ct-badge">
+<i class="fas fa-filter mr-2"></i>
+<span>COMPUTATIONAL THINKING</span>
+</div>
+<h2 class="title-font text-4xl font-bold tracking-wide text-white">ABSTRACTION</h2>
+<div class="header-line"></div>
+<p class="text-gray-300 mb-6 text-lg">Menghilangkan detail yang tidak perlu dan fokus pada informasi penting untuk algoritma.</p>
+<div class="list-container">
+<div class="list-item">
+<div class="list-icon">
+<i class="fas fa-check"></i>
+</div>
+<div class="list-content">
+<h4>Data Penting (Disimpan)</h4>
+<p>Nama Pelanggan, Nomor Antrian, Menu Pesanan, Status Pesanan (Menunggu/Diproses).</p>
+</div>
+</div>
+<div class="list-item">
+<div class="list-icon red">
+<i class="fas fa-times"></i>
+</div>
+<div class="list-content">
+<h4>Data Diabaikan (Tidak Relevan)</h4>
+<p>Metode pembayaran, preferensi pribadi, warna baju pelanggan, alasan membeli.</p>
+</div>
+</div>
+<div class="list-item">
+<div class="list-icon">
+<i class="fas fa-desktop"></i>
+</div>
+<div class="list-content">
+<h4>Interface Kasir</h4>
+<p>Formulir input data pesanan sederhana &amp; tombol cetak nomor antrian.</p>
+</div>
+</div>
+<div class="list-item">
+<div class="list-icon">
+<i class="fas fa-tv"></i>
+</div>
+<div class="list-content">
+<h4>Interface Pelanggan</h4>
+<p>Layar visual menampilkan nomor antrian yang sedang dipanggil.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual/Diagram -->
+<div class="right-column">
+<div class="abstraction-container">
+<!-- Ignored Elements floating around -->
+<div class="ignored-data pos-1">Metode Bayar</div>
+<div class="ignored-data pos-2">Warna Baju</div>
+<div class="ignored-data pos-3">Member Card</div>
+<div class="ignored-data pos-4">Lagu Favorit</div>
+<!-- Visual Focus Effect -->
+<div class="focus-ring"></div>
+<div class="filter-arrow">
+<i class="fas fa-compress-arrows-alt"></i>
+</div>
+<!-- Core Data Model -->
+<div class="data-card">
+<div class="data-header">
+<i class="fas fa-database mr-2"></i> DATA MODEL
+                    </div>
+<div class="data-row">
+<span class="data-label">ID Antrian:</span>
+<span class="font-mono text-blue-300">A-005</span>
+</div>
+<div class="data-row">
+<span class="data-label">Nama:</span>
+<span>Budi Santoso</span>
+</div>
+<div class="data-row">
+<span class="data-label">Menu:</span>
+<span>BoBa Milk Tea</span>
+</div>
+<div class="data-row">
+<span class="data-label">Qty:</span>
+<span>1 Cup (Large)</span>
+</div>
+<div class="data-row">
+<span class="data-label">Status:</span>
+<span class="text-green-400 font-bold text-xs bg-green-900 bg-opacity-40 px-2 rounded">WAITING</span>
+</div>
+</div>
+<!-- Caption -->
+<div class="mt-8 text-center">
+<p class="text-sm text-blue-200">
+<i class="fas fa-info-circle mr-1"></i>
+                            Model Data Sistem Antrian
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-500 text-sm font-mono">
+            06
+        </div>
+</div>
+</body>
+</html>
